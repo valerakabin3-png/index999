@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Форми в HTML</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; }
+    fieldset { margin-bottom: 20px; }
+    label { display: block; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+  <h1>Приклади форм</h1>
+
+  <!-- Приклад 1: форма реєстрації -->
+  <form action="#" method="get">
+    <fieldset>
+      <legend>1. Форма реєстрації</legend>
+
+      <label>Ім'я:
+        <input type="text" name="name" placeholder="Введіть ім'я" required>
+      </label>
+
+      <label>Email:
+        <input type="email" name="email" required>
+      </label>
+
+      <label>Пароль:
+        <input type="password" name="password" minlength="6" required>
+      </label>
+
+      <label>Дата народження:
+        <input type="date" name="birth">
+      </label>
+
+      <p>Стать:</p>
+      <label><input type="radio" name="gender" value="m"> Чоловіча</label>
+      <label><input type="radio" name="gender" value="f"> Жіноча</label>
+
+      <p>Захоплення:</p>
+      <label><input type="checkbox" name="hobby" value="music"> Музика</label>
+      <label><input type="checkbox" name="hobby" value="sport"> Спорт</label>
+      <label><input type="checkbox" name="hobby" value="games"> Ігри</label>
+
+      <label>Місто:
+        <select name="city">
+          <option value="kyiv">Київ</option>
+          <option value="lviv">Львів</option>
+          <option value="odesa">Одеса</option>
+        </select>
+      </label>
+
+      <label>Про себе:
+        <textarea name="about" rows="3" cols="30"></textarea>
+      </label>
+
+      <br>
+      <input type="submit" value="Відправити">
+      <input type="reset" value="Очистити">
+    </fieldset>
+  </form>
+
+  <!-- Приклад 2: форма з JavaScript (калькулятор) -->
+  <form onsubmit="return false;">
+    <fieldset>
+      <legend>2. Калькулятор (JavaScript)</legend>
+
+      <label>Перше число:
+        <input type="number" id="num1">
+      </label>
+
+      <label>Друге число:
+        <input type="number" id="num2">
+      </label>
+
+      <label>Операція:
+        <select id="operation">
+          <option value="+">+</option>
+          <option value="-">-</option>
+          <option value="*">*</option>
+          <option value="/">/</option>
+        </select>
+      </label>
+
+      <br>
+      <button type="button" onclick="calculate()">Порахувати</button>
+      <p id="calcResult"></p>
+    </fieldset>
+  </form>
+
+  <!-- Приклад 3: форма з JavaScript (парне/непарне) -->
+  <form onsubmit="return false;">
+    <fieldset>
+      <legend>3. Парне чи непарне число</legend>
+
+      <label>Введіть число:
+        <input type="number" id="checkNum">
+      </label>
+
+      <br>
+      <button type="button" onclick="checkEven()">Перевірити</button>
+      <p id="evenResult"></p>
+    </fieldset>
+  </form>
+
+  <script>
+    // функція для калькулятора
+    function calculate() {
+      let a = Number(document.getElementById("num1").value);
+      let b = Number(document.getElementById("num2").value);
+      let op = document.getElementById("operation").value;
+      let result;
+
+      if (op === "+") {
+        result = a + b;
+      } else if (op === "-") {
+        result = a - b;
+      } else if (op === "*") {
+        result = a * b;
+      } else {
+        if (b === 0) {
+          document.getElementById("calcResult").innerText = "На нуль ділити не можна!";
+          return;
+        }
+        result = a / b;
+      }
+
+      document.getElementById("calcResult").innerText = "Результат: " + result;
+    }
+
+    // функція для перевірки парності
+    function checkEven() {
+      let n = document.getElementById("checkNum").value;
+
+      if (n === "") {
+        document.getElementById("evenResult").innerText = "Введіть число!";
+        return;
+      }
+
+      if (n % 2 === 0) {
+        document.getElementById("evenResult").innerText = "Число " + n + " парне";
+      } else {
+        document.getElementById("evenResult").innerText = "Число " + n + " непарне";
+      }
+    }
+  </script>
+
+</body>
+</html>
